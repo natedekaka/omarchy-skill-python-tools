@@ -1,0 +1,48 @@
+{
+  "id": "albarr.python-tools",
+  "name": "Omarchy Python Tools",
+  "description": "Kotak alat Python dasar untuk kompres PDF, unduh YouTube, dan crop foto pas foto di desktop Omarchy.",
+  "version": "0.1.0",
+  "author": "albarr",
+  "license": "MIT",
+
+  "entry": {
+    "python": "src/python/main.py",
+    "qml": "src/qml/Plugin.qml"
+  },
+
+  "dependencies": {
+    "python": [
+      "Pillow>=10.0.0",
+      "pypdf>=4.0.0",
+      "yt-dlp>=2024.0.0",
+      "typer>=0.9.0",
+      "rich>=13.0.0"
+    ],
+    "system": [
+      "python3",
+      "ffmpeg",
+      "ghostscript"
+    ]
+  },
+
+  "capabilities": [
+    "file:read",
+    "file:write",
+    "process:spawn",
+    "network:outbound"
+  ],
+
+  "ui": {
+    "widgets": [
+      "PdfWidget",
+      "YouTubeWidget",
+      "ImageCropWidget"
+    ]
+  },
+
+  "security": {
+    "no_hardcoded_secrets": true,
+    "env_prefix": "OMARCHY_PYTHON_TOOLS_"
+  }
+}
